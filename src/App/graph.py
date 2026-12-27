@@ -2,12 +2,12 @@ from typing import TypedDict
 
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import StateGraph, START, END
-from travel_support_multi_agent_system.App.agents import supervisor
-from travel_support_multi_agent_system.App.agents import approval
-from travel_support_multi_agent_system.App.agents import support
-from travel_support_multi_agent_system.App.agents import booking
-from travel_support_multi_agent_system.App.agents import research
-from travel_support_multi_agent_system.App.agents import response
+from App.agents import supervisor
+from App.agents import approval
+from App.agents import support
+from App.agents import booking
+from App.agents import research
+from App.agents import response
 
 
 import asyncio
@@ -15,7 +15,7 @@ import logging
 import secrets
 from functools import lru_cache
 pending = {}
-from travel_support_multi_agent_system.App.services.safety import allowed
+from App.services.safety import allowed
 
 
 class State(TypedDict, total=False):
@@ -74,7 +74,7 @@ async def finish(result, sid, question):
     result.pop('memory',None)
     result['guardrails'] = 'input passed; fixed approval response' if trusted_approval else 'passed'
     try:
-        from app.services.memory import remember
+        from App.services.memory import remember
         await asyncio.to_thread(remember,sid,question,answer)
         result['memory_status']='saved'
     except Exception:

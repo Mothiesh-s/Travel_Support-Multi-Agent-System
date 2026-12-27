@@ -1,8 +1,8 @@
 from pydantic import BaseModel
 from typing import Literal
-from travel_support_multi_agent_system.App.config import get_llm
+from App.config import get_llm
 from datetime import datetime, timezone
-from travel_support_multi_agent_system.App.services.ateve import search, evidence
+from App.services.ateve import search, evidence
 from langgraph.types import interrupt
 
 

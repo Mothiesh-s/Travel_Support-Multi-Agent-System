@@ -4,14 +4,14 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from travel_support_multi_agent_system.App.config import ROOT
-from travel_support_multi_agent_system.App.graph import workflow, finish, pending
-from travel_support_multi_agent_system.App.services.safety import allowed
+from App.config import ROOT
+from App.graph import workflow, finish, pending
+from App.services.safety import allowed
 import logging
 from fastapi import HTTPException
 from pydantic import BaseModel, Field, StrictBool
-from travel_support_multi_agent_system.App.services.memory import clients
-from travel_support_multi_agent_system.App.services.memory import recall
+from App.services.memory import clients
+from App.services.memory import recall
 from langgraph.types import Command
 
 
